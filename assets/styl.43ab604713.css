@@ -41,11 +41,19 @@ button.drugi:hover { background: #eef5fc; color: var(--akcent-ciemny); }
 button[aria-pressed="true"] { background: var(--tekst); border-color: var(--tekst); color: #fff; }
 .prywatnosc-nota { font-size: 14px; color: var(--ok); margin: 10px 0 0; }
 .blad { color: var(--blad); background: #fdf0f0; border: 1px solid #f0c4c6; border-radius: 7px; padding: 10px 12px; margin: 12px 0 0; }
-#ath-wynik { margin-top: 18px; }
-#ath-tytul h2 { margin-top: 6px; }
-#ath-tytul dl { display: grid; grid-template-columns: max-content 1fr; gap: 3px 14px; margin: 8px 0; font-size: 15px; }
-#ath-tytul dt { color: var(--szary); }
-#ath-tytul dd { margin: 0; }
+#ath-wynik, #epp-wynik { margin-top: 18px; }
+#ath-tytul h2, #epp-info h2 { margin-top: 6px; }
+#ath-tytul dl, #epp-info dl { display: grid; grid-template-columns: max-content 1fr; gap: 3px 14px; margin: 8px 0; font-size: 15px; }
+#ath-tytul dt, #epp-info dt { color: var(--szary); }
+#ath-tytul dd, #epp-info dd { margin: 0; }
+button.link { background: none; border: 0; padding: 0; color: var(--akcent); text-decoration: underline; text-align: left; }
+button.link:hover { background: none; color: var(--akcent-ciemny); }
+button.link[aria-expanded="true"] { font-weight: 600; }
+button span { font-variant-numeric: tabular-nums; opacity: .8; margin-left: 4px; }
+.dane tr.szczegoly > td { background: #f8fafc; padding: 8px 12px 14px; }
+.epp-szczegoly p { margin: 0 0 8px; font-size: 14px; color: var(--szary); }
+.epp-szczegoly .dane { font-size: 13.5px; background: #fff; }
+.dane tr.dokument td:nth-child(2) { white-space: nowrap; }
 .liczniki { font-size: 15px; color: var(--szary); margin: 6px 0; }
 .ostrzezenia { font-size: 14px; color: #7a4a00; background: #fff8e6; border: 1px solid #f0dca0; border-radius: 7px; padding: 8px 12px 8px 28px; }
 .pasek { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 12px 0; }
@@ -71,8 +79,8 @@ footer.dol nav { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-bottom: 8
 @media (max-width: 640px) {
   .dane { font-size: 13.5px; }
   .dane td:nth-child(2) { white-space: normal; }
-  #ath-tytul dl { grid-template-columns: 1fr; }
-  #ath-tytul dt { margin-top: 6px; }
+  #ath-tytul dl, #epp-info dl { grid-template-columns: 1fr; }
+  #ath-tytul dt, #epp-info dt { margin-top: 6px; }
 }
 @media print {
   body.ma-plik header.gora, body.ma-plik footer.dol, body.ma-plik .okruszki, body.ma-plik h1, body.ma-plik .lead,
@@ -85,6 +93,8 @@ footer.dol nav { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-bottom: 8
   .dane thead th { position: static; }
   .dane tr { break-inside: avoid; }
   body.ma-plik #ath-panel-pozycje, body.ma-plik #ath-panel-zasoby { display: block !important; }
+  body.ma-plik [id^="epp-panel-"]:not([hidden]) { display: block !important; }
+  body.ma-plik .dane tr.szczegoly[hidden] { display: table-row !important; }
   body.ma-plik #ath-panel-zasoby::before { content: "Zestawienie robocizny, materiałów i sprzętu"; display: block; font-weight: 700; font-size: 13pt; margin: 18pt 0 6pt; }
   body.ma-plik .dane tr[hidden] { display: table-row !important; }
 }

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plik EPP – co to jest i jak jest zbudowany format EDI++</title>
+<meta name="description" content="Plik EPP co to jest? To plik wymiany danych w formacie EDI++ z programów InsERT: faktury, towary i kontrahenci. Zobacz, jak jest zbudowany i czym go otworzyć.">
+<link rel="canonical" href="https://pictoriis.github.io/epp/co-to-za-plik/">
+<meta property="og:title" content="Plik EPP – co to jest i jak jest zbudowany format EDI++">
+<meta property="og:description" content="Plik EPP co to jest? To plik wymiany danych w formacie EDI++ z programów InsERT: faktury, towary i kontrahenci. Zobacz, jak jest zbudowany i czym go otworzyć.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="/assets/styl.43ab604713.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Co oznacza skrót EPP?","acceptedAnswer":{"@type":"Answer","text":"To rozszerzenie plików w formacie EDI++, stosowanym przez programy InsERT do wymiany danych. Nazwa EDI++ nawiązuje do elektronicznej wymiany dokumentów (EDI)."}},{"@type":"Question","name":"Czy plik EPP to faktura?","acceptedAnswer":{"@type":"Answer","text":"Może zawierać jedną lub wiele faktur, ale też paragony, korekty, dokumenty magazynowe, kasowe i same kartoteki towarów lub kontrahentów. Co dokładnie jest w środku, pokaże czytnik na stronie głównej sekcji."}},{"@type":"Question","name":"Czy plik EPP jest bezpieczny do otwarcia?","acceptedAnswer":{"@type":"Answer","text":"To plik tekstowy bez makr i kodu, więc samo jego odczytanie nic nie uruchamia. Zawiera jednak dane firmy i kontrahentów, dlatego nie wysyłaj go do serwisów, które przesyłają pliki na serwer."}}]}</script>
+</head>
+<body>
+<header class="gora"><div class="w"><a class="logo" href="/">Czytniki plików</a><nav class="glowna" aria-label="Pliki EPP"><a href="/epp/">Czytnik EPP</a><a href="/epp/co-to-za-plik/" aria-current="page">Co to jest EPP</a><a href="/epp/do-excela/">EPP do Excela</a><a href="/epp/subiekt/">EPP z Subiekta</a><a href="/epp/import/">Import EPP</a></nav></div></header>
+<main><div class="w">
+<p class="okruszki"><a href="/">Start</a> › <a href="/epp/">Czytnik EPP</a> › Co to jest EPP</p>
+<h1>Plik EPP – co to jest</h1>
+<p class="lead">Plik z rozszerzeniem .epp to najczęściej plik wymiany danych w formacie EDI++. Programy firmy InsERT i programy z nimi zgodne zapisują w nim dokumenty, kartoteki towarów i kontrahentów, żeby przenieść je do innego programu lub biura rachunkowego.</p>
+
+<div class="tresc">
+<h2>Skąd się bierze plik EPP</h2>
+<p>Format EDI++ służy do tak zwanej komunikacji między programami InsERT: Subiektem, Rachmistrzem i Rewizorem (w liniach GT i nexo) oraz Navireo. Typowe zastosowania to:</p>
+<ul>
+  <li>przekazanie faktur sprzedaży i zakupu do biura rachunkowego, które księguje je w Rachmistrzu lub Rewizorze,</li>
+  <li>przeniesienie dokumentów lub towarów między oddziałami firmy albo między centralą a przedstawicielem handlowym,</li>
+  <li>import cennika lub katalogu towarów od dostawcy do Subiekta,</li>
+  <li>eksport zamówień i faktur ze sklepu internetowego lub programu do faktur online do programu księgowego.</li>
+</ul>
+<p>Plik EPP zapisują także programy innych producentów, na przykład platformy sklepów internetowych, bo format jest szeroko znany wśród księgowych.</p>
+
+<h2>Jak zbudowany jest plik EPP</h2>
+<p>To zwykły plik tekstowy podzielony na sekcje. Każda sekcja zaczyna się od etykiety w nawiasach kwadratowych:</p>
+<div class="tabela-przewijana"><table>
+  <thead><tr><th>Etykieta</th><th>Co zawiera</th></tr></thead>
+  <tbody>
+    <tr><td><code>[INFO]</code></td><td>Nagłówek całego pliku: wersję formatu, cel komunikacji, stronę kodową, program, dane nadawcy, magazyn, okres i datę utworzenia. Zawsze jest pierwsza.</td></tr>
+    <tr><td><code>[NAGLOWEK]</code></td><td>Nagłówek jednego dokumentu (np. faktury: typ, numer, kontrahent, daty, kwoty) albo nazwę kartoteki, np. <code>"TOWARY"</code> lub <code>"KONTRAHENCI"</code>.</td></tr>
+    <tr><td><code>[ZAWARTOSC]</code></td><td>Treść dokumentu lub kartoteki: pozycje faktury, tabela VAT albo kolejne towary, ceny i kontrahenci.</td></tr>
+  </tbody>
+</table></div>
+<p>W każdej linii wartości są oddzielone przecinkami, teksty stoją w cudzysłowach, a daty mają postać <code>20261105000000</code> (rok, miesiąc, dzień, godzina). Znaczenie pola wynika wyłącznie z jego kolejności, dlatego bez opisu formatu trudno plik czytać w Notatniku.</p>
+
+<h2>Wersje i kodowanie</h2>
+<p>Pierwsze pole sekcji <code>[INFO]</code> to wersja formatu, np. 1.05, 1.11 albo 1.12. Nowsze wersje dodają pola i sekcje, np. znaczniki JPK_V7, kody GTU czy dane dokumentów KSeF. Trzecie pole to strona kodowa: <code>1250</code> (Windows) albo <code>852</code> (Latin 2, w starszych programach). Jeśli w edytorze zamiast „ą” i „ł” widzisz inne znaki, plik ma właśnie inną stronę kodową niż ta, w której go otwierasz.</p>
+
+<h2>Inne pliki z rozszerzeniem .epp</h2>
+<p>To samo rozszerzenie mają szablony konfiguracji narzędzia Puppet (Embedded Puppet). Zaczynają się zwykle od tekstu konfiguracji lub znaczników <code>&lt;%</code>, a nie od <code>[INFO]</code>. Takie pliki otwiera się edytorem kodu i nie mają nic wspólnego z dokumentami handlowymi.</p>
+</div>
+<section class="faq"><h2>Pytania i odpowiedzi</h2><details><summary>Co oznacza skrót EPP?</summary><p>To rozszerzenie plików w formacie EDI++, stosowanym przez programy InsERT do wymiany danych. Nazwa EDI++ nawiązuje do elektronicznej wymiany dokumentów (EDI).</p></details><details><summary>Czy plik EPP to faktura?</summary><p>Może zawierać jedną lub wiele faktur, ale też paragony, korekty, dokumenty magazynowe, kasowe i same kartoteki towarów lub kontrahentów. Co dokładnie jest w środku, pokaże czytnik na stronie głównej sekcji.</p></details><details><summary>Czy plik EPP jest bezpieczny do otwarcia?</summary><p>To plik tekstowy bez makr i kodu, więc samo jego odczytanie nic nie uruchamia. Zawiera jednak dane firmy i kontrahentów, dlatego nie wysyłaj go do serwisów, które przesyłają pliki na serwer.</p></details></section>
+<section class="powiazane-sekcja"><h2>Więcej o plikach EPP</h2><ul class="powiazane"><li><a href="/epp/"><strong>Jak otworzyć plik EPP online</strong><span>Mam plik .epp i chcę zobaczyć, co jest w środku, bez instalowania programu InsERT.</span></a></li><li><a href="/epp/do-excela/"><strong>EPP na Excel</strong><span>Chcę mieć dokumenty, towary albo kontrahentów z pliku .epp w arkuszu Excela.</span></a></li><li><a href="/epp/subiekt/"><strong>Plik EPP z programu Subiekt</strong><span>Pracuję z plikami EPP z Subiekta (eksport z Subiekta GT, nexo lub 123) i chcę wiedzieć, co zawierają.</span></a></li><li><a href="/epp/import/"><strong>Import pliku EPP</strong><span>Mam wczytać plik EPP do programu (Rewizor, Rachmistrz, Subiekt, Optima) i chcę sprawdzić go przed importem.</span></a></li></ul></section>
+</div></main>
+<footer class="dol"><div class="w"><nav aria-label="Informacje"><a href="/o-stronie/">O stronie</a><a href="/prywatnosc/">Prywatność</a><a href="/kontakt/">Kontakt</a></nav><p>Serwis niezależny. Nazwy programów i formatów należą do ich właścicieli i są użyte wyłącznie w celu opisania zgodności.</p></div></footer>
+
+</body>
+</html>
