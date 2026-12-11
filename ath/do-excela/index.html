@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plik ATH do Excela – zamień kosztorys ATH na XLSX online</title>
+<meta name="description" content="Zamień plik ATH na arkusz Excela (XLSX) w przeglądarce. Pozycje, działy, przedmiar i zestawienie RMS trafiają do osobnych arkuszy. Za darmo, bez wysyłania pliku.">
+<link rel="canonical" href="https://pictoriis.github.io/ath/do-excela/">
+<meta property="og:title" content="Plik ATH do Excela – zamień kosztorys ATH na XLSX online">
+<meta property="og:description" content="Zamień plik ATH na arkusz Excela (XLSX) w przeglądarce. Pozycje, działy, przedmiar i zestawienie RMS trafiają do osobnych arkuszy. Za darmo, bez wysyłania pliku.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="/assets/styl.977115eda4.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Czy eksport ATH do Excela jest darmowy?","acceptedAnswer":{"@type":"Answer","text":"Tak. Nie ma limitu plików ani pozycji i nie trzeba zakładać konta."}},{"@type":"Question","name":"Czy plik XLSX otworzę w LibreOffice i Arkuszach Google?","acceptedAnswer":{"@type":"Answer","text":"Tak. To standardowy plik XLSX z kilkoma arkuszami, bez makr."}},{"@type":"Question","name":"Dlaczego w arkuszu nie ma cen?","acceptedAnswer":{"@type":"Answer","text":"Bo nie ma ich w pliku ATH. Zamawiający zwykle udostępniają przedmiar, czyli pozycje z obmiarem, a ceny wpisuje wykonawca."}},{"@type":"Question","name":"Czy mogę zamienić Excel z powrotem na ATH?","acceptedAnswer":{"@type":"Answer","text":"Nie w tym narzędziu. Plik ATH do edycji i zapisu wymaga programu kosztorysowego."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Plik ATH do Excela","applicationCategory":"BusinessApplication","operatingSystem":"Any","inLanguage":"pl","offers":{"@type":"Offer","price":"0","priceCurrency":"PLN"},"url":"https://pictoriis.github.io/ath/do-excela/"}</script>
+</head>
+<body>
+<header class="gora"><div class="w"><a class="logo" href="/">Czytniki plików</a><nav class="glowna" aria-label="Pliki ATH"><a href="/ath/">Czytnik ATH</a><a href="/ath/do-excela/" aria-current="page">ATH do Excela</a><a href="/ath/do-pdf/">ATH do PDF</a><a href="/ath/co-to-za-plik/">Co to za plik</a><a href="/ath/program-do-otwierania/">Programy</a><a href="/ath/przedmiar-i-kosztorys/">Przedmiar ATH</a></nav></div></header>
+<main><div class="w">
+<p class="okruszki"><a href="/">Start</a> › <a href="/ath/">Czytnik ATH</a> › ATH do Excela</p>
+<h1>Plik ATH do Excela</h1>
+<p class="lead">Wczytaj plik .ath i kliknij „Pobierz Excel (.xlsx)”. Dostaniesz arkusz z pozycjami kosztorysu, który otworzysz w Excelu, LibreOffice albo Arkuszach Google.</p>
+
+<section class="narzedzie" aria-label="Czytnik plików ATH">
+  <div class="strefa" id="ath-strefa" role="button" tabindex="0" aria-describedby="ath-strefa-opis">
+    <strong>Przeciągnij tutaj plik .ath</strong>
+    <span id="ath-strefa-opis">albo kliknij, żeby wybrać go z dysku</span>
+    <input type="file" id="ath-plik" accept=".ath,.ATH,text/plain" hidden>
+  </div>
+  <div class="akcje">
+    <button type="button" class="drugi" id="ath-przyklad">Wczytaj przykład</button>
+  </div>
+  <p class="prywatnosc-nota">Plik jest odczytywany w Twojej przeglądarce i nie jest wysyłany na serwer.</p>
+  <p class="blad" id="ath-blad" role="alert" hidden></p>
+  <div id="ath-wynik" hidden>
+    <div id="ath-tytul"></div>
+    <p class="liczniki" id="ath-liczniki"></p>
+    <ul class="ostrzezenia" id="ath-ostrzezenia" hidden></ul>
+    <div class="pasek">
+      <button type="button" id="ath-xlsx">Pobierz Excel (.xlsx)</button>
+      <button type="button" id="ath-druk">Drukuj / zapisz jako PDF</button>
+      <button type="button" class="drugi" id="ath-inny">Otwórz inny plik</button>
+    </div>
+    <div class="pasek">
+      <button type="button" class="drugi" id="ath-zakladka-pozycje" aria-pressed="true">Pozycje</button>
+      <button type="button" class="drugi" id="ath-zakladka-zasoby" aria-pressed="false">Zestawienie RMS</button>
+      <input type="search" id="ath-szukaj" placeholder="Szukaj w pozycjach, np. tynk albo KNR 2-02" aria-label="Szukaj w pozycjach">
+      <span class="liczniki" id="ath-znalezione" aria-live="polite"></span>
+    </div>
+    <div id="ath-panel-pozycje" class="tabela-przewijana"><table class="dane" id="ath-tabela"></table></div>
+    <div id="ath-panel-zasoby" class="tabela-przewijana" hidden><table class="dane" id="ath-zasoby"></table></div>
+  </div>
+</section>
+<div class="tresc">
+<h2>Jak zamienić ATH na Excel</h2>
+<ol>
+  <li>Przeciągnij plik <code>.ath</code> na pole powyżej.</li>
+  <li>Sprawdź w tabeli, czy liczba pozycji i działów zgadza się z dokumentacją.</li>
+  <li>Kliknij „Pobierz Excel (.xlsx)”. Plik zapisze się w folderze pobranych pod nazwą kosztorysu.</li>
+</ol>
+
+<h2>Co znajdziesz w arkuszu</h2>
+<div class="tabela-przewijana"><table>
+  <thead><tr><th>Arkusz</th><th>Kolumny</th><th>Do czego się przydaje</th></tr></thead>
+  <tbody>
+    <tr><td>Pozycje</td><td>Lp., podstawa, opis, j.m., obmiar; cena jednostkowa i wartość, jeśli są w pliku</td><td>Wycena własnymi cenami, filtrowanie, wklejenie do formularza ofertowego</td></tr>
+    <tr><td>Przedmiar</td><td>Wyrażenie, opis wyliczenia, krotność, wynik</td><td>Sprawdzenie, skąd wziął się obmiar każdej pozycji</td></tr>
+    <tr><td>Zestawienie RMS</td><td>Typ, nazwa, indeks, j.m., ilość, cena</td><td>Lista materiałów do zapytań ofertowych i zamówień</td></tr>
+    <tr><td>Strona tytułowa</td><td>Budowa, inwestor, kody CPV, narzuty</td><td>Opis kosztorysu w jednym miejscu</td></tr>
+  </tbody>
+</table></div>
+<p>Nazwy działów są wierszami w arkuszu „Pozycje”, wyróżnionymi tłem, więc układ kosztorysu zostaje zachowany. Obmiary i ilości są zapisane jako liczby, a nie tekst, dlatego od razu możesz dopisać kolumnę z ceną i formułę mnożenia.</p>
+
+<h2>Ograniczenia eksportu</h2>
+<p>Arkusz zawiera dane zapisane w pliku ATH. Jeśli plik jest przedmiarem bez cen, kolumn z ceną i wartością nie będzie. Eksport nie przenosi nakładów rozpisanych na pojedyncze pozycje ani formuł narzutów. Zamiana w drugą stronę, z Excela na ATH, nie jest obsługiwana.</p>
+</div>
+<section class="faq"><h2>Pytania i odpowiedzi</h2><details><summary>Czy eksport ATH do Excela jest darmowy?</summary><p>Tak. Nie ma limitu plików ani pozycji i nie trzeba zakładać konta.</p></details><details><summary>Czy plik XLSX otworzę w LibreOffice i Arkuszach Google?</summary><p>Tak. To standardowy plik XLSX z kilkoma arkuszami, bez makr.</p></details><details><summary>Dlaczego w arkuszu nie ma cen?</summary><p>Bo nie ma ich w pliku ATH. Zamawiający zwykle udostępniają przedmiar, czyli pozycje z obmiarem, a ceny wpisuje wykonawca.</p></details><details><summary>Czy mogę zamienić Excel z powrotem na ATH?</summary><p>Nie w tym narzędziu. Plik ATH do edycji i zapisu wymaga programu kosztorysowego.</p></details></section>
+<section class="powiazane-sekcja"><h2>Więcej o plikach ATH</h2><ul class="powiazane"><li><a href="/ath/"><strong>Jak otworzyć plik ATH online</strong><span>Mam plik .ath i chcę go teraz zobaczyć, bez instalowania programu.</span></a></li><li><a href="/ath/do-pdf/"><strong>Konwerter ATH do PDF</strong><span>Chcę wydrukować kosztorys lub przedmiar z pliku .ath albo wysłać go komuś jako PDF.</span></a></li><li><a href="/ath/co-to-za-plik/"><strong>Plik ATH – co to za format</strong><span>Dostałem plik z rozszerzeniem .ath i nie wiem, czym jest.</span></a></li><li><a href="/ath/program-do-otwierania/"><strong>Program do otwierania plików ATH</strong><span>Szukam programu (najlepiej darmowego) do plików .ath i chcę porównać możliwości.</span></a></li><li><a href="/ath/przedmiar-i-kosztorys/"><strong>Przedmiar w formacie ATH</strong><span>W przetargu jest przedmiar albo kosztorys w formacie ATH i muszę z nim pracować.</span></a></li></ul></section>
+</div></main>
+<footer class="dol"><div class="w"><nav aria-label="Informacje"><a href="/o-stronie/">O stronie</a><a href="/prywatnosc/">Prywatność</a><a href="/kontakt/">Kontakt</a></nav><p>Serwis niezależny. Nazwy programów i formatów należą do ich właścicieli i są użyte wyłącznie w celu opisania zgodności.</p></div></footer>
+<script src="/assets/app.d12d90db11.js" defer></script>
+</body>
+</html>
