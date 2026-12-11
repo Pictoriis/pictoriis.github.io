@@ -2,90 +2,10 @@
 <html lang="pl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Plik EPP – Subiekt GT i nexo: co zawiera i jak go odczytać</title>
-<meta name="description" content="Plik EPP z programu Subiekt GT, nexo lub 123: sprawdź, jakie dokumenty i kartoteki zawiera eksport, i odczytaj go w przeglądarce bez instalowania programu.">
-<link rel="canonical" href="https://pictoriis.github.io/epp/subiekt/">
-<meta property="og:title" content="Plik EPP – Subiekt GT i nexo: co zawiera i jak go odczytać">
-<meta property="og:description" content="Plik EPP z programu Subiekt GT, nexo lub 123: sprawdź, jakie dokumenty i kartoteki zawiera eksport, i odczytaj go w przeglądarce bez instalowania programu.">
-<meta property="og:type" content="website">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/styl.43ab604713.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Gdzie Subiekt zapisuje plik EPP?","acceptedAnswer":{"@type":"Answer","text":"W folderze wskazanym w oknie eksportu (komunikacji). Jeśli go nie pamiętasz, wyszukaj na dysku plików z rozszerzeniem .epp zmienionych w dniu eksportu."}},{"@type":"Question","name":"Czy plik EPP z Subiekta zawiera faktury w formacie KSeF?","acceptedAnswer":{"@type":"Answer","text":"Nie. EPP to format wymiany między programami, a nie faktura ustrukturyzowana. Od wersji 1.12 może zawierać numery dokumentów nadane przez KSeF, ale nie samą fakturę XML."}},{"@type":"Question","name":"Dlaczego w pliku nie ma pozycji faktur, tylko kwoty VAT?","acceptedAnswer":{"@type":"Answer","text":"Plik przygotowano dla biura rachunkowego. W takim eksporcie każda faktura ma tabelę VAT w rozbiciu na stawki zamiast listy towarów."}}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Plik EPP z programu Subiekt","applicationCategory":"BusinessApplication","operatingSystem":"Any","inLanguage":"pl","offers":{"@type":"Offer","price":"0","priceCurrency":"PLN"},"url":"https://pictoriis.github.io/epp/subiekt/"}</script>
+<link rel="canonical" href="https://czytnikiplikow.pages.dev/epp/subiekt/">
+<meta http-equiv="refresh" content="0; url=https://czytnikiplikow.pages.dev/epp/subiekt/">
+<script>location.replace("https://czytnikiplikow.pages.dev/epp/subiekt/" + location.hash);</script>
 </head>
-<body>
-<header class="gora"><div class="w"><a class="logo" href="/">Czytniki plików</a><nav class="glowna" aria-label="Pliki EPP"><a href="/epp/">Czytnik EPP</a><a href="/epp/co-to-za-plik/">Co to jest EPP</a><a href="/epp/do-excela/">EPP do Excela</a><a href="/epp/subiekt/" aria-current="page">EPP z Subiekta</a><a href="/epp/import/">Import EPP</a></nav></div></header>
-<main><div class="w">
-<p class="okruszki"><a href="/">Start</a> › <a href="/epp/">Czytnik EPP</a> › EPP z Subiekta</p>
-<h1>Plik EPP z programu Subiekt</h1>
-<p class="lead">Subiekt zapisuje do pliku EPP dokumenty i kartoteki, które mają trafić do innego programu. Wczytaj plik poniżej, żeby sprawdzić, co wyeksportowano, zanim wyślesz go dalej albo zaimportujesz.</p>
-
-<section class="narzedzie" aria-label="Czytnik plików EPP">
-  <div class="strefa" id="epp-strefa" role="button" tabindex="0" aria-describedby="epp-strefa-opis">
-    <strong>Przeciągnij tutaj plik .epp</strong>
-    <span id="epp-strefa-opis">albo kliknij, żeby wybrać go z dysku</span>
-    <input type="file" id="epp-plik" accept=".epp,.EPP,.txt,text/plain" hidden>
-  </div>
-  <div class="akcje">
-    <button type="button" class="drugi" id="epp-przyklad">Wczytaj przykład</button>
-  </div>
-  <p class="prywatnosc-nota">Plik jest odczytywany w Twojej przeglądarce i nie jest wysyłany na serwer.</p>
-  <p class="blad" id="epp-blad" role="alert" hidden></p>
-  <div id="epp-wynik" hidden>
-    <div id="epp-info"></div>
-    <p class="liczniki" id="epp-liczniki"></p>
-    <ul class="ostrzezenia" id="epp-ostrzezenia" hidden></ul>
-    <div class="pasek">
-      <button type="button" id="epp-xlsx">Pobierz Excel (.xlsx)</button>
-      <button type="button" id="epp-druk">Drukuj / zapisz jako PDF</button>
-      <button type="button" class="drugi" id="epp-inny">Otwórz inny plik</button>
-    </div>
-    <div class="pasek">
-      <button type="button" class="drugi" id="epp-zakladka-dokumenty" aria-pressed="true">Dokumenty<span></span></button>
-      <button type="button" class="drugi" id="epp-zakladka-towary" aria-pressed="false">Towary<span></span></button>
-      <button type="button" class="drugi" id="epp-zakladka-cennik" aria-pressed="false">Cennik<span></span></button>
-      <button type="button" class="drugi" id="epp-zakladka-kontrahenci" aria-pressed="false">Kontrahenci<span></span></button>
-      <button type="button" class="drugi" id="epp-zakladka-inne" aria-pressed="false">Inne sekcje<span></span></button>
-      <input type="search" id="epp-szukaj" placeholder="Szukaj, np. numer faktury, NIP albo nazwa towaru" aria-label="Szukaj w tabeli">
-      <span class="liczniki" id="epp-znalezione" aria-live="polite"></span>
-    </div>
-    <div id="epp-panel-dokumenty" class="tabela-przewijana"><table class="dane" id="epp-tabela-dokumenty"></table></div>
-    <div id="epp-panel-towary" class="tabela-przewijana" hidden><table class="dane" id="epp-tabela-towary"></table></div>
-    <div id="epp-panel-cennik" class="tabela-przewijana" hidden><table class="dane" id="epp-tabela-cennik"></table></div>
-    <div id="epp-panel-kontrahenci" class="tabela-przewijana" hidden><table class="dane" id="epp-tabela-kontrahenci"></table></div>
-    <div id="epp-panel-inne" class="tabela-przewijana" hidden><table class="dane" id="epp-tabela-inne"></table></div>
-  </div>
-</section>
-<div class="tresc">
-<h2>Co Subiekt zapisuje w pliku EPP</h2>
-<p>Zawartość zależy od celu komunikacji wybranego przy eksporcie. Czytnik pokazuje go w informacjach o pliku:</p>
-<div class="tabela-przewijana"><table>
-  <thead><tr><th>Cel komunikacji</th><th>Typowa zawartość</th><th>Co zobaczysz w czytniku</th></tr></thead>
-  <tbody>
-    <tr><td>Biuro rachunkowe</td><td>Dokumenty sprzedaży i zakupu z tabelą VAT w rozbiciu na stawki, dokumenty kasowe, znaczniki JPK</td><td>Listę dokumentów i po rozwinięciu stawki VAT</td></tr>
-    <tr><td>Akwizytor, centrala, inny cel</td><td>Dokumenty z pełnymi pozycjami oraz kartoteki towarów, cenników i kontrahentów</td><td>Dokumenty z pozycjami oraz zakładki z kartotekami</td></tr>
-  </tbody>
-</table></div>
-
-<h2>Sprawdzenie eksportu z Subiekta</h2>
-<ol>
-  <li><strong>Okres i nadawca.</strong> W informacjach o pliku sprawdź NIP firmy oraz daty „od” i „do”. Częsty błąd to eksport niewłaściwego miesiąca.</li>
-  <li><strong>Liczba dokumentów.</strong> Porównaj liczbę faktur, paragonów i korekt z listą w Subiekcie za ten sam okres.</li>
-  <li><strong>Sumy.</strong> Podsumowanie pokazuje łączną wartość brutto dokumentów każdego typu. Pozycje możesz zsumować po eksporcie do Excela.</li>
-  <li><strong>Kontrahenci.</strong> Sprawdź, czy dokumenty mają NIP nabywcy. Brak NIP-u na fakturze to typowy powód poprawek w biurze rachunkowym.</li>
-</ol>
-
-<h2>Subiekt GT, nexo i 123</h2>
-<p>Subiekt GT, Subiekt nexo i Subiekt 123 zapisują pliki w tym samym formacie EDI++, ale wersja formatu zależy od programu i jego aktualizacji. Opis formatu wymienia wersje od 1.05 do 1.12, a część sekcji pojawia się w różnych programach w różnym czasie: na przykład kody GTU towarów Subiekt nexo i 123 zapisują od wersji formatu 1.06, a Subiekt GT od 1.08. Wersja jest w pierwszym polu sekcji <code>[INFO]</code> i czytnik ją pokazuje. Program, który ma przyjąć plik, musi obsługiwać tę samą lub nowszą wersję formatu.</p>
-
-<h2>Gdy nie masz Subiekta pod ręką</h2>
-<p>Właściciel firmy, księgowa albo kontrahent często dostają plik EPP bez dostępu do programu, który go utworzył. Czytnik pozwala przejrzeć dokumenty, wydrukować je do PDF i przenieść dane do Excela bez instalowania czegokolwiek.</p>
-</div>
-<section class="faq"><h2>Pytania i odpowiedzi</h2><details><summary>Gdzie Subiekt zapisuje plik EPP?</summary><p>W folderze wskazanym w oknie eksportu (komunikacji). Jeśli go nie pamiętasz, wyszukaj na dysku plików z rozszerzeniem .epp zmienionych w dniu eksportu.</p></details><details><summary>Czy plik EPP z Subiekta zawiera faktury w formacie KSeF?</summary><p>Nie. EPP to format wymiany między programami, a nie faktura ustrukturyzowana. Od wersji 1.12 może zawierać numery dokumentów nadane przez KSeF, ale nie samą fakturę XML.</p></details><details><summary>Dlaczego w pliku nie ma pozycji faktur, tylko kwoty VAT?</summary><p>Plik przygotowano dla biura rachunkowego. W takim eksporcie każda faktura ma tabelę VAT w rozbiciu na stawki zamiast listy towarów.</p></details></section>
-<section class="powiazane-sekcja"><h2>Więcej o plikach EPP</h2><ul class="powiazane"><li><a href="/epp/"><strong>Jak otworzyć plik EPP online</strong><span>Mam plik .epp i chcę zobaczyć, co jest w środku, bez instalowania programu InsERT.</span></a></li><li><a href="/epp/co-to-za-plik/"><strong>Plik EPP – co to jest</strong><span>Dostałem plik .epp i nie wiem, czym jest ani skąd pochodzi.</span></a></li><li><a href="/epp/do-excela/"><strong>EPP na Excel</strong><span>Chcę mieć dokumenty, towary albo kontrahentów z pliku .epp w arkuszu Excela.</span></a></li><li><a href="/epp/import/"><strong>Import pliku EPP</strong><span>Mam wczytać plik EPP do programu (Rewizor, Rachmistrz, Subiekt, Optima) i chcę sprawdzić go przed importem.</span></a></li></ul></section>
-</div></main>
-<footer class="dol"><div class="w"><nav aria-label="Informacje"><a href="/o-stronie/">O stronie</a><a href="/prywatnosc/">Prywatność</a><a href="/kontakt/">Kontakt</a></nav><p>Serwis niezależny. Nazwy programów i formatów należą do ich właścicieli i są użyte wyłącznie w celu opisania zgodności.</p></div></footer>
-<script src="/assets/epp.efd6ad808d.js" defer></script>
-</body>
+<body><p>Strona przeniesiona pod adres <a href="https://czytnikiplikow.pages.dev/epp/subiekt/">https://czytnikiplikow.pages.dev/epp/subiekt/</a>.</p></body>
 </html>

@@ -2,90 +2,10 @@
 <html lang="pl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Import pliku EPP – sprawdź plik przed wczytaniem do programu</title>
-<meta name="description" content="Import pliku EPP do Rewizora, Rachmistrza, Subiekta lub Optimy? Najpierw sprawdź w przeglądarce, co zawiera: okres, liczbę dokumentów, kwoty VAT i kontrahentów.">
-<link rel="canonical" href="https://pictoriis.github.io/epp/import/">
-<meta property="og:title" content="Import pliku EPP – sprawdź plik przed wczytaniem do programu">
-<meta property="og:description" content="Import pliku EPP do Rewizora, Rachmistrza, Subiekta lub Optimy? Najpierw sprawdź w przeglądarce, co zawiera: okres, liczbę dokumentów, kwoty VAT i kontrahentów.">
-<meta property="og:type" content="website">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/styl.43ab604713.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Czy czytnik importuje plik EPP do mojego programu?","acceptedAnswer":{"@type":"Answer","text":"Nie. Czytnik tylko pokazuje zawartość pliku. Import wykonuje program księgowy lub handlowy."}},{"@type":"Question","name":"Czy po imporcie mogę sprawdzić, czy wszystko się wczytało?","acceptedAnswer":{"@type":"Answer","text":"Tak. Pobierz arkusz Excela z listą dokumentów i porównaj go z rejestrem w programie: liczbę dokumentów i sumy netto, VAT i brutto."}},{"@type":"Question","name":"Czy mogę bezpiecznie sprawdzić plik klienta biura rachunkowego?","acceptedAnswer":{"@type":"Answer","text":"Tak. Plik jest odczytywany w Twojej przeglądarce i nie jest wysyłany na serwer, więc dane klienta nie opuszczają Twojego komputera."}}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Import pliku EPP","applicationCategory":"BusinessApplication","operatingSystem":"Any","inLanguage":"pl","offers":{"@type":"Offer","price":"0","priceCurrency":"PLN"},"url":"https://pictoriis.github.io/epp/import/"}</script>
+<link rel="canonical" href="https://czytnikiplikow.pages.dev/epp/import/">
+<meta http-equiv="refresh" content="0; url=https://czytnikiplikow.pages.dev/epp/import/">
+<script>location.replace("https://czytnikiplikow.pages.dev/epp/import/" + location.hash);</script>
 </head>
-<body>
-<header class="gora"><div class="w"><a class="logo" href="/">Czytniki plików</a><nav class="glowna" aria-label="Pliki EPP"><a href="/epp/">Czytnik EPP</a><a href="/epp/co-to-za-plik/">Co to jest EPP</a><a href="/epp/do-excela/">EPP do Excela</a><a href="/epp/subiekt/">EPP z Subiekta</a><a href="/epp/import/" aria-current="page">Import EPP</a></nav></div></header>
-<main><div class="w">
-<p class="okruszki"><a href="/">Start</a> › <a href="/epp/">Czytnik EPP</a> › Import EPP</p>
-<h1>Import pliku EPP</h1>
-<p class="lead">Zanim zaimportujesz plik EPP do programu księgowego lub handlowego, wczytaj go poniżej. Zobaczysz, czy zawiera właściwy okres, wszystkie dokumenty i poprawne kwoty, zanim trafią do ksiąg.</p>
-
-<section class="narzedzie" aria-label="Czytnik plików EPP">
-  <div class="strefa" id="epp-strefa" role="button" tabindex="0" aria-describedby="epp-strefa-opis">
-    <strong>Przeciągnij tutaj plik .epp</strong>
-    <span id="epp-strefa-opis">albo kliknij, żeby wybrać go z dysku</span>
-    <input type="file" id="epp-plik" accept=".epp,.EPP,.txt,text/plain" hidden>
-  </div>
-  <div class="akcje">
-    <button type="button" class="drugi" id="epp-przyklad">Wczytaj przykład</button>
-  </div>
-  <p class="prywatnosc-nota">Plik jest odczytywany w Twojej przeglądarce i nie jest wysyłany na serwer.</p>
-  <p class="blad" id="epp-blad" role="alert" hidden></p>
-  <div id="epp-wynik" hidden>
-    <div id="epp-info"></div>
-    <p class="liczniki" id="epp-liczniki"></p>
-    <ul class="ostrzezenia" id="epp-ostrzezenia" hidden></ul>
-    <div class="pasek">
-      <button type="button" id="epp-xlsx">Pobierz Excel (.xlsx)</button>
-      <button type="button" id="epp-druk">Drukuj / zapisz jako PDF</button>
-      <button type="button" class="drugi" id="epp-inny">Otwórz inny plik</button>
-    </div>
-    <div class="pasek">
-      <button type="button" class="drugi" id="epp-zakladka-dokumenty" aria-pressed="true">Dokumenty<span></span></button>
-      <button type="button" class="drugi" id="epp-zakladka-towary" aria-pressed="false">Towary<span></span></button>
-      <button type="button" class="drugi" id="epp-zakladka-cennik" aria-pressed="false">Cennik<span></span></button>
-      <button type="button" class="drugi" id="epp-zakladka-kontrahenci" aria-pressed="false">Kontrahenci<span></span></button>
-      <button type="button" class="drugi" id="epp-zakladka-inne" aria-pressed="false">Inne sekcje<span></span></button>
-      <input type="search" id="epp-szukaj" placeholder="Szukaj, np. numer faktury, NIP albo nazwa towaru" aria-label="Szukaj w tabeli">
-      <span class="liczniki" id="epp-znalezione" aria-live="polite"></span>
-    </div>
-    <div id="epp-panel-dokumenty" class="tabela-przewijana"><table class="dane" id="epp-tabela-dokumenty"></table></div>
-    <div id="epp-panel-towary" class="tabela-przewijana" hidden><table class="dane" id="epp-tabela-towary"></table></div>
-    <div id="epp-panel-cennik" class="tabela-przewijana" hidden><table class="dane" id="epp-tabela-cennik"></table></div>
-    <div id="epp-panel-kontrahenci" class="tabela-przewijana" hidden><table class="dane" id="epp-tabela-kontrahenci"></table></div>
-    <div id="epp-panel-inne" class="tabela-przewijana" hidden><table class="dane" id="epp-tabela-inne"></table></div>
-  </div>
-</section>
-<div class="tresc">
-<h2>Co sprawdzić przed importem</h2>
-<ul>
-  <li><strong>Nadawca i NIP.</strong> Czy plik pochodzi od właściwej firmy. Przy obsłudze wielu klientów łatwo o pomyłkę.</li>
-  <li><strong>Okres.</strong> Czy daty dokumentów mieszczą się w miesiącu, który księgujesz.</li>
-  <li><strong>Liczba i rodzaje dokumentów.</strong> Podsumowanie pokazuje, ile jest faktur sprzedaży, zakupu, korekt, paragonów i dokumentów kasowych.</li>
-  <li><strong>Kwoty.</strong> Wartości netto, VAT i brutto każdego dokumentu oraz suma brutto dla każdego typu.</li>
-  <li><strong>Wersja formatu.</strong> Program docelowy musi obsługiwać wersję zapisaną w pliku. W opisie formatu 1.12 producent zaznaczył, że w dniu publikacji programy InsERT jeszcze jej nie obsługiwały.</li>
-  <li><strong>Polskie znaki.</strong> Jeśli w czytniku nazwy kontrahentów wyglądają poprawnie, kodowanie pliku jest prawidłowe.</li>
-</ul>
-
-<h2>Import do programów InsERT</h2>
-<p>Rewizor i Rachmistrz (GT i nexo) wczytują pliki EDI++ przez funkcję komunikacji, a Subiekt przyjmuje z nich dokumenty i kartoteki. Dokładne nazwy menu różnią się między wersjami programów, dlatego odsyłamy do pomocy Twojej wersji. Plik przygotowany dla biura rachunkowego zawiera dokumenty z tabelą VAT; plik do innego Subiekta zawiera pełne pozycje i kartoteki.</p>
-
-<h2>Import do programów innych producentów</h2>
-<p>Do przeniesienia plików EPP do programów spoza InsERT, na przykład Comarch ERP Optima, istnieją zewnętrzne importery i konwertery, między innymi zamieniające EPP na plik XML Optimy. To, które pola zostaną przeniesione, zależy od użytego narzędzia. Czytnik pomoże porównać wynik: po imporcie zestaw listę dokumentów w programie z arkuszem „Dokumenty” wyeksportowanym stąd do Excela.</p>
-
-<h2>Gdy import się nie udaje</h2>
-<ol>
-  <li>Wczytaj plik tutaj. Jeśli czytnik zgłasza ostrzeżenie, plik może być niekompletny albo zapisany niestandardowo.</li>
-  <li>Porównaj wersję formatu z wersjami obsługiwanymi przez program docelowy.</li>
-  <li>Sprawdź, czy plik nie został zapisany ponownie przez edytor tekstu, który zmienił kodowanie lub końce linii.</li>
-  <li>Poproś nadawcę o ponowny eksport, podając okres i wersję formatu, jakiej potrzebujesz.</li>
-</ol>
-</div>
-<section class="faq"><h2>Pytania i odpowiedzi</h2><details><summary>Czy czytnik importuje plik EPP do mojego programu?</summary><p>Nie. Czytnik tylko pokazuje zawartość pliku. Import wykonuje program księgowy lub handlowy.</p></details><details><summary>Czy po imporcie mogę sprawdzić, czy wszystko się wczytało?</summary><p>Tak. Pobierz arkusz Excela z listą dokumentów i porównaj go z rejestrem w programie: liczbę dokumentów i sumy netto, VAT i brutto.</p></details><details><summary>Czy mogę bezpiecznie sprawdzić plik klienta biura rachunkowego?</summary><p>Tak. Plik jest odczytywany w Twojej przeglądarce i nie jest wysyłany na serwer, więc dane klienta nie opuszczają Twojego komputera.</p></details></section>
-<section class="powiazane-sekcja"><h2>Więcej o plikach EPP</h2><ul class="powiazane"><li><a href="/epp/"><strong>Jak otworzyć plik EPP online</strong><span>Mam plik .epp i chcę zobaczyć, co jest w środku, bez instalowania programu InsERT.</span></a></li><li><a href="/epp/co-to-za-plik/"><strong>Plik EPP – co to jest</strong><span>Dostałem plik .epp i nie wiem, czym jest ani skąd pochodzi.</span></a></li><li><a href="/epp/do-excela/"><strong>EPP na Excel</strong><span>Chcę mieć dokumenty, towary albo kontrahentów z pliku .epp w arkuszu Excela.</span></a></li><li><a href="/epp/subiekt/"><strong>Plik EPP z programu Subiekt</strong><span>Pracuję z plikami EPP z Subiekta (eksport z Subiekta GT, nexo lub 123) i chcę wiedzieć, co zawierają.</span></a></li></ul></section>
-</div></main>
-<footer class="dol"><div class="w"><nav aria-label="Informacje"><a href="/o-stronie/">O stronie</a><a href="/prywatnosc/">Prywatność</a><a href="/kontakt/">Kontakt</a></nav><p>Serwis niezależny. Nazwy programów i formatów należą do ich właścicieli i są użyte wyłącznie w celu opisania zgodności.</p></div></footer>
-<script src="/assets/epp.efd6ad808d.js" defer></script>
-</body>
+<body><p>Strona przeniesiona pod adres <a href="https://czytnikiplikow.pages.dev/epp/import/">https://czytnikiplikow.pages.dev/epp/import/</a>.</p></body>
 </html>

@@ -2,56 +2,10 @@
 <html lang="pl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Plik ATH – co to za format i co zawiera</title>
-<meta name="description" content="Plik ATH to kosztorys lub przedmiar robót budowlanych zapisany w formacie wymiany między programami kosztorysowymi. Sprawdź, co zawiera i jak go rozpoznać.">
-<link rel="canonical" href="https://pictoriis.github.io/ath/co-to-za-plik/">
-<meta property="og:title" content="Plik ATH – co to za format i co zawiera">
-<meta property="og:description" content="Plik ATH to kosztorys lub przedmiar robót budowlanych zapisany w formacie wymiany między programami kosztorysowymi. Sprawdź, co zawiera i jak go rozpoznać.">
-<meta property="og:type" content="website">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/styl.43ab604713.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Czy plik ATH można otworzyć w Wordzie albo Excelu?","acceptedAnswer":{"@type":"Answer","text":"Bezpośrednio nie. Word i Excel pokażą surowy tekst z kodami pól. Żeby dostać tabelę w Excelu, plik trzeba najpierw przetworzyć, na przykład eksportem ATH do Excela."}},{"@type":"Question","name":"Czy plik ATH może zawierać wirusa?","acceptedAnswer":{"@type":"Answer","text":"To zwykły plik tekstowy bez makr i kodu wykonywalnego. Zachowaj jednak zwykłą ostrożność wobec załączników z nieznanego źródła, bo rozszerzenie można podmienić."}},{"@type":"Question","name":"Czym różni się ATH od KST?","acceptedAnswer":{"@type":"Answer","text":"To dwa różne formaty plików kosztorysowych. ATH służy do wymiany kosztorysów między programami, a czytnik na tej stronie obsługuje tylko ten format."}}]}</script>
+<link rel="canonical" href="https://czytnikiplikow.pages.dev/ath/co-to-za-plik/">
+<meta http-equiv="refresh" content="0; url=https://czytnikiplikow.pages.dev/ath/co-to-za-plik/">
+<script>location.replace("https://czytnikiplikow.pages.dev/ath/co-to-za-plik/" + location.hash);</script>
 </head>
-<body>
-<header class="gora"><div class="w"><a class="logo" href="/">Czytniki plików</a><nav class="glowna" aria-label="Pliki ATH"><a href="/ath/">Czytnik ATH</a><a href="/ath/do-excela/">ATH do Excela</a><a href="/ath/do-pdf/">ATH do PDF</a><a href="/ath/co-to-za-plik/" aria-current="page">Co to za plik</a><a href="/ath/program-do-otwierania/">Programy</a><a href="/ath/przedmiar-i-kosztorys/">Przedmiar ATH</a></nav></div></header>
-<main><div class="w">
-<p class="okruszki"><a href="/">Start</a> › <a href="/ath/">Czytnik ATH</a> › Co to za plik</p>
-<h1>Plik ATH – co to za format</h1>
-<p class="lead">Plik z rozszerzeniem .ath to kosztorys albo przedmiar robót budowlanych zapisany w formacie wymiany danych między programami kosztorysowymi. Najczęściej trafia do wykonawców jako załącznik do przetargu.</p>
-
-<div class="tresc">
-<p><a class="przycisk" href="/ath/">Otwórz plik ATH w przeglądarce</a></p>
-
-<h2>Skąd biorą się pliki ATH</h2>
-<p>Format pochodzi z programu Norma firmy Athenasoft, a zapisują go i wczytują także inne programy kosztorysowe. Dzięki temu projektant, zamawiający i wykonawca mogą przekazać sobie kosztorys, nawet jeśli pracują w różnych programach. Zamawiający publiczni często dołączają przedmiar w ATH obok wersji PDF, żeby wykonawca nie musiał przepisywać pozycji ręcznie.</p>
-
-<h2>Co jest w środku</h2>
-<p>ATH to plik tekstowy, a nie baza danych ani dokument z formatowaniem. Dane są ułożone w sekcje, między innymi:</p>
-<ul>
-  <li><strong>nagłówek</strong> z nazwą i wersją programu, który zapisał plik,</li>
-  <li><strong>stronę tytułową:</strong> nazwę budowy, adres, inwestora, kody CPV, datę,</li>
-  <li><strong>działy</strong> (elementy) kosztorysu, także zagnieżdżone,</li>
-  <li><strong>pozycje:</strong> podstawę wyceny, opis robót, jednostkę, obmiar i ewentualnie cenę,</li>
-  <li><strong>przedmiar:</strong> wyrażenia, z których wyliczono obmiar,</li>
-  <li><strong>nakłady</strong> robocizny, materiałów i sprzętu oraz ich zestawienie,</li>
-  <li><strong>narzuty:</strong> koszty pośrednie, zysk, VAT.</li>
-</ul>
-<p>Polskie znaki są zapisane w kodowaniu Windows-1250. Dlatego w Notatniku lub edytorze ustawionym na UTF-8 zamiast „ą” i „ś” widać krzaczki.</p>
-
-<h2>Jak rozpoznać, że plik ATH jest kosztorysem</h2>
-<p>Rozszerzenia .ath używają też inne, niezwiązane programy. Plik kosztorysowy poznasz po pierwszej linii: po otwarciu w Notatniku zaczyna się od nagłówka w nawiasach kwadratowych z nazwą producenta, a niżej widać sekcje <code>[STRONA TYT]</code> i <code>[POZYCJA]</code>.</p>
-
-<h2>Przedmiar, kosztorys ślepy, kosztorys ofertowy</h2>
-<p>Ten sam format mieści różne dokumenty. Przedmiar zawiera pozycje i obmiary bez cen. Kosztorys nakładczy ma dodatkowo nakłady, ale ceny są zerowe. Kosztorys ofertowy lub inwestorski zawiera ceny i narzuty. O tym, z czym masz do czynienia, mówi tytuł na stronie tytułowej i to, czy pozycje mają ceny.</p>
-
-<h2>Czym otworzyć plik ATH</h2>
-<p>Do przejrzenia wystarczy <a href="/ath/">czytnik ATH online</a>. Jeśli chcesz porównać inne możliwości, także programy do zainstalowania, zobacz <a href="/ath/program-do-otwierania/">przegląd programów do otwierania plików ATH</a>.</p>
-</div>
-<section class="faq"><h2>Pytania i odpowiedzi</h2><details><summary>Czy plik ATH można otworzyć w Wordzie albo Excelu?</summary><p>Bezpośrednio nie. Word i Excel pokażą surowy tekst z kodami pól. Żeby dostać tabelę w Excelu, plik trzeba najpierw przetworzyć, na przykład eksportem ATH do Excela.</p></details><details><summary>Czy plik ATH może zawierać wirusa?</summary><p>To zwykły plik tekstowy bez makr i kodu wykonywalnego. Zachowaj jednak zwykłą ostrożność wobec załączników z nieznanego źródła, bo rozszerzenie można podmienić.</p></details><details><summary>Czym różni się ATH od KST?</summary><p>To dwa różne formaty plików kosztorysowych. ATH służy do wymiany kosztorysów między programami, a czytnik na tej stronie obsługuje tylko ten format.</p></details></section>
-<section class="powiazane-sekcja"><h2>Więcej o plikach ATH</h2><ul class="powiazane"><li><a href="/ath/"><strong>Jak otworzyć plik ATH online</strong><span>Mam plik .ath i chcę go teraz zobaczyć, bez instalowania programu.</span></a></li><li><a href="/ath/do-excela/"><strong>Plik ATH do Excela</strong><span>Chcę mieć pozycje z pliku .ath w arkuszu, żeby je policzyć, wycenić albo wkleić do oferty.</span></a></li><li><a href="/ath/do-pdf/"><strong>Konwerter ATH do PDF</strong><span>Chcę wydrukować kosztorys lub przedmiar z pliku .ath albo wysłać go komuś jako PDF.</span></a></li><li><a href="/ath/program-do-otwierania/"><strong>Program do otwierania plików ATH</strong><span>Szukam programu (najlepiej darmowego) do plików .ath i chcę porównać możliwości.</span></a></li><li><a href="/ath/przedmiar-i-kosztorys/"><strong>Przedmiar w formacie ATH</strong><span>W przetargu jest przedmiar albo kosztorys w formacie ATH i muszę z nim pracować.</span></a></li></ul></section>
-</div></main>
-<footer class="dol"><div class="w"><nav aria-label="Informacje"><a href="/o-stronie/">O stronie</a><a href="/prywatnosc/">Prywatność</a><a href="/kontakt/">Kontakt</a></nav><p>Serwis niezależny. Nazwy programów i formatów należą do ich właścicieli i są użyte wyłącznie w celu opisania zgodności.</p></div></footer>
-
-</body>
+<body><p>Strona przeniesiona pod adres <a href="https://czytnikiplikow.pages.dev/ath/co-to-za-plik/">https://czytnikiplikow.pages.dev/ath/co-to-za-plik/</a>.</p></body>
 </html>
